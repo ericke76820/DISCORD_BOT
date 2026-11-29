@@ -156,7 +156,7 @@ class Music(commands.Cog):
     @commands.command()
     async def switch(self, ctx):
        def change():
-           subprocess.run('C:/Users/ke768/anaconda3/envs/llm/python.exe "c:/discord bot/main.py"', shell=True)
+           subprocess.run('C:/Users/ke768/anaconda3/envs/llm/python.exe "./discord bot/main bot 2.py"', shell=True)
        
        await ctx.send('看來沒人要聽歌了 準備接手!!!🦊⛩️')
        atexit.register(change)      
