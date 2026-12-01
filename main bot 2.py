@@ -298,7 +298,7 @@ async def process_tool_calls(response, messages):
 
     return second_response
 
-async def chat(information: Optional[str], message: str, s: int) -> str: 
+async def chat(message: str) -> str: 
 
     timezone = datetime.now().astimezone().tzinfo
     current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S") 
@@ -517,7 +517,7 @@ class MyClient(discord.Client):
                     await message.channel.send('好吧!祝泥今天愉快!!!期待下次再與我多互動!!!<:fox_love:1302149910803779614>') 
                     break                       
                 
-                bot_response = await chat(None, user_input.content, 0)                
+                bot_response = await chat(user_input.content)                
                 await self.send_large_message(message.channel, bot_response)
 
                                                     
