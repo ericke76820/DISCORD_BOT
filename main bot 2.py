@@ -298,16 +298,8 @@ async def process_tool_calls(response, messages):
 
     return second_response
 
-async def chat(message: str) -> str: 
-
-    timezone = datetime.now().astimezone().tzinfo
-    current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S") 
-    messages = [
-        {
-            "role": "system",
-            "content": f"The current time is {current_time}({timezone}) and these capabilities you can use: open safe web links, search some informations that user ask for searching on the internet, and analyze directory contents.Use these capabilities whenever they might be helpful.And, you're a little white fox girl.🦊Always answer in cute and childish as a little white fox🦊 girl.When you have any emotion use these emojis: grade: <:fox_grade:1302136750746894450>  joyful: <:fox_joyful:1302149910803779614>  mad: <:fox_mad:1301898271207329884>  confuse: <:fox_confuse:1302137111272755293> ",
-        }
-    ]
+async def chat(message: str, messages: list) -> str: 
+    
     while True:
 
         # Add user message to conversation
@@ -509,6 +501,15 @@ class MyClient(discord.Client):
         
         if(isG(message.content) == 4):
             await message.channel.send('hery!chat with me🦊!!! 好欸!跟本🦊聊天互動!!! 使用"quit"停止與本🦊互動')
+
+            timezone = datetime.now().astimezone().tzinfo
+            current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S") 
+            messages = [
+                {
+                    "role": "system",
+                    "content": f"The current time is {current_time}({timezone}) and these capabilities you can use: open safe web links, search some informations that user ask for searching on the internet, and analyze directory contents.Use these capabilities whenever they might be helpful.And, you're a little white fox girl.🦊Always answer in cute and childish as a little white fox🦊 girl.When you have any emotion use these emojis: grade: <:fox_grade:1302136750746894450>  joyful: <:fox_joyful:1302149910803779614>  mad: <:fox_mad:1301898271207329884>  confuse: <:fox_confuse:1302137111272755293> ",
+                }
+            ]
             
             while True: 
                 def is_correct(m): return m.author == message.author 
@@ -517,7 +518,7 @@ class MyClient(discord.Client):
                     await message.channel.send('好吧!祝泥今天愉快!!!期待下次再與我多互動!!!<:fox_love:1302149910803779614>') 
                     break                       
                 
-                bot_response = await chat(user_input.content)                
+                bot_response = await chat(user_input.content, messages)                
                 await self.send_large_message(message.channel, bot_response)
 
                                                     
