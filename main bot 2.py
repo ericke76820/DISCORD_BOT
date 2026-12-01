@@ -512,7 +512,11 @@ class MyClient(discord.Client):
             ]
             
             while True: 
-                def is_correct(m): return m.author == message.author 
+                def is_correct(m): 
+                    return (
+                                m.author == message.author
+                                and m.channel == message.channel
+                    ) 
                 user_input = await self.wait_for('message', check=is_correct) 
                 if user_input.content.lower() == 'quit': 
                     await message.channel.send('好吧!祝泥今天愉快!!!期待下次再與我多互動!!!<:fox_love:1302149910803779614>') 
