@@ -7,7 +7,9 @@ import yt_dlp as youtube_dl
 import sys
 import subprocess
 import atexit
+from pathlib import Path
 from discord.ext import commands
+
 
 # Suppress noise about console usage from errors
 youtube_dl.utils.bug_reports_message = lambda: ''
@@ -155,12 +157,18 @@ class Music(commands.Cog):
 
     @commands.command()
     async def switch(self, ctx):
-       def change():
-           subprocess.run('C:/Users/ke768/anaconda3/envs/llm/python.exe "./discord bot/main bot 2.py"', shell=True)
-       
-       await ctx.send('看來沒人要聽歌了 準備接手!!!🦊⛩️')
-       atexit.register(change)      
-       exit() 
+        def change():
+            project_dir = Path(__file__).resolve().parent
+            target = project_dir / "main bot 2.py"
+
+            subprocess.run(
+                [sys.executable, str(target)],
+                cwd=str(project_dir),
+            )
+
+        await ctx.send("看來沒人要聽歌了，準備接手！🦊")
+        atexit.register(change)
+        sys.exit(0)
        
         
     

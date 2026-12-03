@@ -7,6 +7,7 @@ import time
 import asyncio
 from isED import isE
 from isCD import isC
+from pathlib import Path
 from discord.ext import commands
 from respon import res
 from action import act
@@ -350,7 +351,13 @@ def exit_program():
     sys.exit(0)
 
 def change():
-    subprocess.run('C:/Users/ke768/anaconda3/envs/llm/python.exe "c:/discord bot/music_main.py"' , shell=True)     
+    project_dir = Path(__file__).resolve().parent
+    target = project_dir / "music_main.py"
+
+    subprocess.run(
+        [sys.executable, str(target)],
+        cwd=str(project_dir),
+    )  
 
 def WEL(g, c):
     re = GU(g, c)
