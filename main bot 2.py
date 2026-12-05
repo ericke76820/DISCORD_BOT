@@ -110,7 +110,7 @@ def analyze_directory(path: str = ".") -> dict:
         print(f"❌ 分析當前系統檔案時噴錯: {str(e)}")
         return {"status": "error", "message": str(e)}
 
-# 1. 把同步搜尋邏輯搬到最外面，當作一個獨立的工具函式
+# 把同步搜尋邏輯搬到最外面，當作一個獨立的工具函式
 def _perform_ddgs_sync(q: str):
     print(f"DEBUG: [Thread] 開始搜尋關鍵字: {q}")
     
@@ -123,7 +123,7 @@ def _perform_ddgs_sync(q: str):
             time.sleep(random.uniform(1.0, 2.5))
             
             with DDGS() as ddgs:
-                # 關鍵：加上 region 和明確的關鍵字處理
+                # 加上 region 和明確的關鍵字處理
                 results = ddgs.text(
                     query=q,
                     region=regions[attempt], # 每次換個地區試試
@@ -247,7 +247,7 @@ async def process_tool_calls(response, messages):
     msg_obj = response.choices[0].message
     tool_calls = msg_obj.tool_calls
 
-    # 1. 先把 AI 「想呼叫工具」的這個動作紀錄到對話歷史中 (必要的規定)
+    # 把 AI 「想呼叫工具」的這個動作紀錄到對話歷史中 (必要的規定)
     messages.append(msg_obj)
 
     for tool_call in tool_calls:
@@ -277,7 +277,7 @@ async def process_tool_calls(response, messages):
          
 
         # ⭐ 關鍵：定義你要餵回給 AI 的字串內容
-        # 我們把整個 result 字典轉成 JSON 字串
+        # 把整個 result 字典轉成 JSON 字串
         #result_json_string = json.dumps(result, ensure_ascii=False)
         
         
@@ -314,7 +314,7 @@ async def chat(message: str, messages: list) -> str:
                 tools=tools,
             )
 
-            # !!! 關鍵檢查點 1：確認有沒有抓到 tool_calls
+            # !!! 關鍵檢查點：確認有沒有抓到 tool_calls
             response_message = response.choices[0].message
 
             # 判斷是否需要處理工具調用
@@ -335,7 +335,7 @@ async def chat(message: str, messages: list) -> str:
             # 如果 content 是空的，就拿 reasoning 當作內容
             display_content = content_to_send if content_to_send.strip() else reasoning
 
-            # 3. 更新對話歷史：這很重要！
+            # 更新對話歷史：這很重要！
             # 如果不更新 content，模型下次會忘記自己說過什麼
             messages.append(
                 {
